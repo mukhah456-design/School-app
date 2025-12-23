@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Govt. School Punjab Pakistan – SMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #005c2e;
+      --secondary: #f2c94c;
+      --danger: #e74c3c;
+      --light: #f7f7f7;
+      --dark: #222;
+      --radius: 6px;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--dark);
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem;
+    }
+    .dash {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      transition: 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .card h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--primary);
+    }
+    .hidden {
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 0.5rem 0.4rem;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--primary);
+      color: white;
+    }
+    button {
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    input, select {
+      padding: 0.5rem;
+      border: 1px solid #bbb;
+      border-radius: var(--radius);
+      width: 100%;
+      margin-bottom: 0.7rem;
+    }
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .result-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .result-card h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    .pass {
+      color: green;
+      font-weight: bold;
+    }
+    .fail {
+      color: var(--danger);
+      font-weight: bold;
+    }
+    .sigInput {
+      font-family: 'Kalam', cursive;
+      font-size: 1.1rem;
+      border: none;
+      border-bottom: 1px solid #888;
+      width: 140px;
+      text-align: center;
+    }
+    #marksFlex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    #marksFlex .form-group {
+      flex: 1 1 200px;
+    }
+    header input {
+      width: 220px;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<header>
+  Govt. School Punjab Pakistan – Student & Result Management System
+  <div style="margin-top:0.5rem;font-size:0.9rem">
+    School Name:
+    <input id="schoolNameInput" type="text" placeholder="Govt. School Punjab Pakistan">
+    <button class="btn-secondary" onclick="saveSchoolName()">Save</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Dashboard -->
+  <section id="dashboard">
+    <div class="dash">
+      <div class="card" onclick="openClassModule('ECCE')">📚 ECCE</div>
+      <div class="card" onclick="openClassModule('Kachi')">📚 Kachi</div>
+      <div class="card" onclick="openClassModule('1')">📚 Class 1</div>
+      <div class="card" onclick="openClassModule('2')">📚 Class 2</div>
+      <div class="card" onclick="openClassModule('3')">📚 Class 3</div>
+      <div class="card" onclick="openClassModule('4')">📚 Class 4</div>
+      <div class="card" onclick="openClassModule('5')">📚 Class 5</div>
+      <div class="card" onclick="openTeacherModule()">👨‍🏫 Teacher Entry</div>
+      <div class="card" onclick="openResultEntry()">📝 Result Entry</div>
+      <div class="card" onclick="openResultSearch()">🔍 Result Search</div>
+      <div class="card" style="background:#ffeaea;color:#900" onclick="clearAllData()">
+        <h3>🗑 Clear Data</h3>
+        <small>Delete ALL students, teachers & results</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Class Module -->
+  <section id="classModule" class="hidden">
+    <h2 id="classTitle"></h2>
+    <button class="btn-primary" onclick="showAddStudent()">+ Add Student</button>
+    <button class="btn-secondary" onclick="backToDash()">← Back</button>
+    <div id="studentList"></div>
+  </section>
+
+  <!-- Add/Edit Student -->
+  <section id="studentForm" class="hidden">
+    <h3 id="formTitle">Add Student</h3>
+    <div class="form-group">
+      <label>Admission No</label>
+      <input id="admNo" type="text" placeholder="e.g. 2025-A-001">
+    </div>
+    <div class="form-group">
+      <label>Roll No</label>
+      <input id="rollNo" type="number" min="1">
+    </div>
+    <div class="form-group">
+      <label>Student Name</label>
+      <input id="stuName" type="text">
+    </div>
+    <div class="form-group">
+      <label>Father Name</label>
+      <input id="fatName" type="text">
+    </div>
+    <button class="btn-primary" onclick="saveStudent()">Save</button>
+    <button class="btn-secondary" onclick="cancelStudentForm()">Cancel</button>
+  </section>
+
+  <!-- Teacher Entry -->
+  <section id="teacherModule" class="hidden">
+    <h2>Teacher Entry</h2>
+    <div class="form-group">
+      <label>Teacher Name</label>
+      <input id="tName" type="text">
+    </div>
+    <div class="form-group">
+      <label>Father Name</label>
+      <input id="tFName" type="text">
+    </div>
+    <div class="form-group">
+      <label>Assigned Class</label>
+      <select id="tClass">
+        <option value="">-- Select --</option>
+        <option>ECCE</option>
+        <option>Kachi</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="saveTeacher()">Save Teacher</button>
+    <button class="btn-secondary" onclick="backToDash()">← Back</button>
+    <div id="teacherList"></div>
+  </section>
+
+  <!-- Result Entry -->
+  <section id="resultEntry" class="hidden">
+    <h2>Result Entry</h2>
+    <div class="form-group">
+      <label>Select Class</label>
+      <select id="reClass" onchange="reClassChanged()">
+        <option value="">-- Select --</option>
+        <option>ECCE</option>
+        <option>Kachi</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Roll No</label>
+      <input id="reRoll" type="number" min="1" onchange="fetchStudentName()">
+    </div>
+    <div class="form-group">
+      <label>Student Name (auto)</label>
+      <input id="reName" readonly>
+    </div>
+
+    <h3>Marks Entry (choose Total 50/100 + Nill if not applicable)</h3>
+    <div id="marksFlex"></div>
+
+    <button class="btn-primary" onclick="saveResult()">Save Result</button>
+    <button class="btn-secondary" onclick="backToDash()">← Back</button>
+  </section>
+
+  <!-- Result Search -->
+  <section id="resultSearch" class="hidden">
+    <h2>Result Search</h2>
+    <div class="form-group">
+      <label>Class</label>
+      <select id="rsClass">
+        <option value="">-- Select --</option>
+        <option>ECCE</option>
+        <option>Kachi</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Roll No</label>
+      <input id="rsRoll" type="number" min="1">
+    </div>
+    <button class="btn-primary" onclick="searchResult()">Search</button>
+    <button class="btn-secondary" onclick="backToDash()">← Back</button>
+    <div id="resultCard"></div>
+  </section>
+</div>
+
+<script>
+/* ============================================
+   IndexedDB Helper
+   ============================================ */
+const DB_NAME = "SchoolDB";
+const DB_VER = 1;
+let db;
+
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onsuccess = () => { db = req.result; res(); };
+    req.onerror = () => rej(req.error);
+    req.onupgradeneeded = () => {
+      const d = req.result;
+      if (!d.objectStoreNames.contains("students")) {
+        const s = d.createObjectStore("students", { keyPath: "id", autoIncrement: true });
+        s.createIndex("classRoll", ["class", "rollNo"], { unique: true });
+      }
+      if (!d.objectStoreNames.contains("teachers")) {
+        d.createObjectStore("teachers", { keyPath: "id", autoIncrement: true });
+      }
+      if (!d.objectStoreNames.contains("results")) {
+        const r = d.createObjectStore("results", { keyPath: "id", autoIncrement: true });
+        r.createIndex("classRoll", ["class", "rollNo"], { unique: true });
+      }
+    };
+  });
+}
+
+/* ============================================
+   Navigation
+   ============================================ */
+function hideAll() {
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+}
+function backToDash() {
+  hideAll();
+  document.getElementById("dashboard").classList.remove("hidden");
+}
+function openClassModule(cls) {
+  hideAll();
+  currentClass = cls;
+  document.getElementById("classModule").classList.remove("hidden");
+  document.getElementById("classTitle").textContent = "Class " + cls;
+  loadStudentList();
+}
+function openTeacherModule() {
+  hideAll();
+  document.getElementById("teacherModule").classList.remove("hidden");
+  loadTeacherList();
+}
+function openResultEntry() {
+  hideAll();
+  document.getElementById("resultEntry").classList.remove("hidden");
+  buildMarksRows();
+}
+function openResultSearch() {
+  hideAll();
+  document.getElementById("resultSearch").classList.remove("hidden");
+}
+
+/* ============================================
+   School Name
+   ============================================ */
+function loadSchoolName() {
+  const s = localStorage.getItem("schoolName") || "Govt. School Punjab Pakistan";
+  document.getElementById("schoolNameInput").value = s;
+  document.querySelectorAll("#cardSchoolName").forEach(el => el.textContent = s);
+}
+function saveSchoolName() {
+  const v = document.getElementById("schoolNameInput").value.trim() || "Govt. School Punjab Pakistan";
+  localStorage.setItem("schoolName", v);
+  loadSchoolName();
+  alert("School name saved");
+}
+
+/* ============================================
+   Clear Data
+   ============================================ */
+async function clearAllData() {
+  if (!confirm("Delete ALL students, teachers & results?\nThis cannot be undone.")) return;
+  const txS = db.transaction("students", "readwrite");
+  await txS.objectStore("students").clear();
+  const txT = db.transaction("teachers", "readwrite");
+  await txT.objectStore("teachers").clear();
+  const txR = db.transaction("results", "readwrite");
+  await txR.objectStore("results").clear();
+  Promise.all([txS.complete, txT.complete, txR.complete]).then(() => {
+    alert("System reset complete");
+    backToDash();
+  });
+}
+
+/* ============================================
+   Students
+   ============================================ */
+let currentClass = "";
+let editingStudentId = null;
+
+function showAddStudent() {
+  editingStudentId = null;
+  document.getElementById("formTitle").textContent = "Add Student";
+  document.getElementById("admNo").value = "";
+  document.getElementById("rollNo").value = "";
+  document.getElementById("stuName").value = "";
+  document.getElementById("fatName").value = "";
+  hideAll();
+  document.getElementById("studentForm").classList.remove("hidden");
+}
+function cancelStudentForm() {
+  openClassModule(currentClass);
+}
+async function saveStudent() {
+  const adm = document.getElementById("admNo").value.trim();
+  const roll = parseInt(document.getElementById("rollNo").value);
+  const name = document.getElementById("stuName").value.trim();
+  const fname = document.getElementById("fatName").value.trim();
+  if (!adm || !roll || !name || !fname) return alert("Fill all fields");
+  const tx = db.transaction("students", "readwrite");
+  const store = tx.objectStore("students");
+  const idx = store.index("classRoll");
+  const exist = await idx.get([currentClass, roll]);
+  if (exist && exist.id !== editingStudentId) return alert("Roll No already exists in this class");
+  const obj = { admNo: adm, rollNo: roll, name, fatherName: fname, class: currentClass };
+  if (editingStudentId) obj.id = editingStudentId;
+  store.put(obj);
+  tx.oncomplete = () => {
+    alert("Saved");
+    openClassModule(currentClass);
+  };
+}
+async function loadStudentList() {
+  const tx = db.transaction("students", "readonly");
+  const store = tx.objectStore("students");
+  const idx = store.index("classRoll");
+  const range = IDBKeyRange.bound([currentClass, 0], [currentClass, 9999]);
+  const rows = await idx.openCursor(range);
+  let html = `<table><thead><tr><th>Roll</th><th>Admission</th><th>Name</th><th>Father</th><th>Action</th></tr></thead><tbody>`;
+  while (rows) {
+    const s = rows.value;
+    html += `<tr>
+      <td>${s.rollNo}</td><td>${s.admNo}</td><td>${s.name}</td><td>${s.fatherName}</td>
+      <td><button class="btn-secondary" onclick="editStudent(${s.id})">Edit</button>
+          <button class="btn-danger" onclick="deleteStudent(${s.id})">Del</button></td>
+    </tr>`;
+    rows.continue();
+  }
+  html += `</tbody></table>`;
+  document.getElementById("studentList").innerHTML = html || "<p>No students</p>";
+}
+async function editStudent(id) {
+  const tx = db.transaction("students", "readonly");
+  const s = await tx.objectStore("students").get(id);
+  editingStudentId = id;
+  document.getElementById("formTitle").textContent = "Edit Student";
+  document.getElementById("admNo").value = s.admNo;
+  document.getElementById("rollNo").value = s.rollNo;
+  document.getElementById("stuName").value = s.name;
+  document.getElementById("fatName").value = s.fatherName;
+  hideAll();
+  document.getElementById("studentForm").classList.remove("hidden");
+}
+async function deleteStudent(id) {
+  if (!confirm("Delete?")) return;
+  const tx = db.transaction("students", "readwrite");
+  tx.objectStore("students").delete(id);
+  tx.oncomplete = () => loadStudentList();
+}
+
+/* ============================================
+   Teachers
+   ============================================ */
+async function saveTeacher() {
+  const name = document.getElementById("tName").value.trim();
+  const fname = document.getElementById("tFName").value.trim();
+  const cls = document.getElementById("tClass").value;
+  if (!name || !fname || !cls) return alert("Fill all fields");
+  const tx = db.transaction("teachers", "readwrite");
+  tx.objectStore("teachers").add({ name, fatherName: fname, assignedClass: cls });
+  tx.oncomplete = () => {
+    alert("Saved");
+    loadTeacherList();
+    document.getElementById("tName").value = "";
+    document.getElementById("tFName").value = "";
+    document.getElementById("tClass").value = "";
+  };
+}
+async function loadTeacherList() {
+  const tx = db.transaction("teachers", "readonly");
+  const store = tx.objectStore("teachers");
+  const all = await store.getAll();
+  let html = `<table><thead><tr><th>Name</th><th>Father</th><th>Class</th></tr></thead><tbody>`;
+  all.forEach(t => html += `<tr><td>${t.name}</td><td>${t.fatherName}</td><td>${t.assignedClass}</td></tr>`);
+  html += `</tbody></table>`;
+  document.getElementById("teacherList").innerHTML = html || "<p>No teachers</p>";
+}
+
+/* ============================================
+   Result Entry  (50/100 + Nill)
+   ============================================ */
+function buildMarksRows() {
+  const container = document.getElementById("marksFlex");
+  container.innerHTML = "";
+  const subjects = ["Islamiat", "Urdu", "English", "G.K / Science", "Math", "Social Studies"];
+  subjects.forEach(sub => {
+    const div = document.createElement("div");
+    div.className = "form-group";
+    div.style.flex = "1 1 200px";
+    div.innerHTML = `
+      <label>${sub}</label>
+      <select class="totalSelect" data-sub="${sub}" onchange="fillMarksSelect(this)">
+        <option value="100">Total 100</option>
+        <option value="50">Total 50</option>
+      </select>
+      <select class="markSelect" data-sub="${sub}" data-total="100">
+        <option value="Nill" selected>Nill (Not Applicable)</option>
+        ${[...Array(101).keys()].map(i => `<option value="${i}">${i}</option>`).join('')}
+      </select>`;
+    container.appendChild(div);
+  });
+}
+function fillMarksSelect(selTotal) {
+  const total = parseInt(selTotal.value);
+  const markSel = selTotal.parentElement.querySelector(".markSelect");
+  markSel.setAttribute("data-total", total);
+  const opts = '<option value="Nill" selected>Nill (Not Applicable)</option>' +
+               [...Array(total + 1).keys()].map(i => `<option value="${i}">${i}</option>`).join('');
+  markSel.innerHTML = opts;
+}
+async function fetchStudentName() {
+  const cls = document.getElementById("reClass").value;
+  const roll = parseInt(document.getElementById("reRoll").value);
+  if (!cls || !roll) return;
+  const tx = db.transaction("students", "readonly");
+  const idx = tx.objectStore("students").index("classRoll");
+  const rec = await idx.get([cls, roll]);
+  document.getElementById("reName").value = rec ? rec.name : "Not found";
+}
+async function saveResult() {
+  const cls = document.getElementById("reClass").value;
+  const roll = parseInt(document.getElementById("reRoll").value);
+  const name = document.getElementById("reName").value;
+  if (!cls || !roll || !name || name === "Not found") return alert("Enter valid class & roll");
+
+  const details = []; // {subject, marks, total}
+  let totalObtain = 0, totalMax = 0;
+  document.querySelectorAll(".markSelect").forEach(sel => {
+    const sub = sel.getAttribute("data-sub");
+    const total = parseInt(sel.getAttribute("data-total"));
+    const val = sel.value;
+    if (val === "Nill") return;
+    const m = parseInt(val) || 0;
+    details.push({ subject: sub, marks: m, total });
+    totalObtain += m;
+    totalMax += total;
+  });
+  if (totalMax === 0) return alert("At least one subject must have marks (not Nill)");
+
+  const perc = (totalObtain / totalMax * 100).toFixed(2);
+  const grade = perc >= 90 ? "A+" : perc >= 80 ? "A" : perc >= 70 ? "B" : perc >= 60 ? "C" : perc >= 50 ? "D" : "F";
+  const pass = perc >= 50;
+
+  const tx = db.transaction("results", "readwrite");
+  tx.objectStore("results").put({
+    class: cls, rollNo: roll, studentName: name,
+    details, // includes per-subject total
+    totalMarks: totalObtain,
+    totalMax,
+    percentage: perc,
+    grade,
+    pass
+  });
+  tx.oncomplete = () => {
+    alert("Result saved");
+    openResultEntry();
+  };
+}
+
+/* ============================================
+   Result Search  (editable exam title + signatures)
+   ============================================ */
+async function searchResult() {
+  const cls = document.getElementById("rsClass").value;
+  const roll = parseInt(document.getElementById("rsRoll").value);
+  if (!cls || !roll) return alert("Select class & roll");
+  const tx = db.transaction(["students", "results"], "readonly");
+  const stu = await tx.objectStore("students").index("classRoll").get([cls, roll]);
+  const res = await tx.objectStore("results").index("classRoll").get([cls, roll]);
+  if (!stu || !res) return alert("No result found");
+
+  const schoolName = localStorage.getItem("schoolName") || "Govt. School Punjab Pakistan";
+  let card = `
+    <div class="result-card">
+      <h2>${schoolName} – Result Card</h2>
+      <h3 contenteditable="true" id="cardExamTitle">Annual Examination • 2025</h3>
+      <p><strong>Class:</strong> ${cls} &nbsp;&nbsp; <strong>Roll No:</strong> ${roll}</p>
+      <p><strong>Student:</strong> ${stu.name} &nbsp;&nbsp; <strong>Father:</strong> ${stu.fatherName}</p>
+      <table id="cardMarksTable"><thead><tr><th>Subject</th><th>Marks</th><th>Total</th></tr></thead><tbody>`;
+  res.details.forEach(d => {
+    card += `<tr><td>${d.subject}</td><td>${d.marks}</td><td>${d.total}</td></tr>`;
+  });
+  card += `
+      <tr><th>Obtain</th><th>${res.totalMarks}</th><th>${res.totalMax}</th></tr>
+      <tr><th>Percentage</th><th colspan="2">${res.percentage}%</th></tr>
+      <tr><th>Grade</th><th colspan="2">${res.grade}</th></tr>
+      <tr><th>Status</th><th colspan="2" class="${res.pass ? 'pass' : 'fail'}">${res.pass ? "PASS" : "FAIL"}</th></tr>
+      </tbody></table>
+      <div style="margin-top:1rem;display:flex;justify-content:space-between">
+        <div>Class Teacher<br><input class="sigInput" placeholder="Type name"></div>
+        <div>Head Teacher<br><input class="sigInput" placeholder="Type name"></div>
+        <div>Parent/Guardian<br><input class="sigInput" placeholder="Type name"></div>
+      </div>
+    </div>`;
+  document.getElementById("resultCard").innerHTML = card;
+}
+
+/* ============================================
+   Init
+   ============================================ */
+openDB().then(() => {
+  loadSchoolName();
+  buildMarksRows();
+});
+</script>
+</body>
+</html>
